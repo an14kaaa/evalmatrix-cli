@@ -31,6 +31,10 @@ test('parseMatrix keeps fixture refs and variants', () => {
   assert.equal(matrix.variants[0].expect.kind, 'includes');
 });
 
+test('parseMatrix rejects unknown sections', () => {
+  assert.throws(() => parseMatrix('[other:x]\nkey = value\n'), /unknown section/);
+});
+
 test('expectations handle includes, equals, regex', () => {
   assert.equal(scoreExpectation('a\nb', parseExpectation('includes:b')), true);
   assert.equal(scoreExpectation(' a \n', parseExpectation('equals:a')), true);
